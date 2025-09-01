@@ -1,0 +1,89 @@
+#:kivy 2.0.0
+
+<BoasVindasScreenManager>:
+    BoasVindasScreen:
+    SugestaoScreen:
+    FavoritosScreen:
+
+<BoasVindasScreen@Screen>:
+    name: 'boasvindas'
+    BoxLayout:
+        orientation: 'vertical'
+        Label:
+            text: 'App de Filmes'
+        Label:
+            text: 'Bem-vindo!'
+        TextInput:
+            id: nome_input
+            hint_text: 'Digite seu nome'
+        Button:
+            text: 'Continuar'
+            background_color: 0.6, 0.4, 0.8, 1  # roxo
+            color: 1, 1, 1, 1  # texto branco
+            on_release:
+                app.set_nome(nome_input.text)
+                app.root.current = 'sugestao'
+
+<SugestaoScreen@Screen>:
+    name: 'sugestao'
+    BoxLayout:
+        orientation: 'vertical'
+        Label:
+            text: 'App de Filmes'
+        Label:
+            text: 'Olá, ' + app.nome_usuario + '! Escolha um gênero de filme:'
+        Spinner:
+            id: genero_spinner
+            text: 'Escolha o gênero'
+            values: ['Ação', 'Comédia', 'Animação']
+        Button:
+            text: 'Sugerir Filme'
+            background_color: 0.6, 0.4, 0.8, 1  # roxo
+            color: 1, 1, 1, 1
+            on_release:
+                root.sugerir_filme(genero_spinner.text)
+        Label:
+            id: filme_label
+            text: root.filme_sugerido
+        Button:
+            text: 'Adicionar aos Favoritos'
+            background_color: 0.6, 0.4, 0.8, 1  # roxo
+            color: 1, 1, 1, 1
+            on_release:
+                app.add_favorito(root.filme_sugerido)
+        Button:
+            text: 'Ver Favoritos'
+            background_color: 0.6, 0.4, 0.8, 1  # roxo
+            color: 1, 1, 1, 1
+            on_release:
+                app.root.current = 'favoritos'
+        Button:
+            text: 'Voltar'
+            background_color: 0.6, 0.4, 0.8, 1  # roxo
+            color: 1, 1, 1, 1
+            on_release:
+                app.root.current = 'boasvindas'
+
+<FavoritosScreen@Screen>:
+    name: 'favoritos'
+    BoxLayout:
+        orientation: 'vertical'
+        Label:
+            text: 'App de Filmes'
+        Label:
+            text: 'Favoritos de ' + app.nome_usuario + ':'
+        Label:
+            text: '\n'.join(app.favoritos) if app.favoritos else 'Nenhum filme favorito ainda.'
+        Button:
+            text: 'Voltar'
+            background_color: 0.6, 0.4, 0.8, 1  # roxo
+            color: 1, 1, 1, 1
+            on_release:
+                app.root.current = 'sugestao'
+        Button:
+            text: 'Reiniciar'
+            background_color: 0.6, 0.4, 0.8, 1  # roxo
+            color: 1, 1, 1, 1
+            on_release:
+                app.limpar_favoritos()
+                app.root.current = 'boasvindas'
